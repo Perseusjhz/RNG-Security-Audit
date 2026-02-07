@@ -1,0 +1,22 @@
+# RNG Security Audit Project - Dependencies
+
+# Web Framework
+Flask==3.0.0
+flask-cors==4.0.0
+
+# HTTP Requests
+requests==2.31.0
+
+# Mathematical/Statistical Analysis
+numpy==1.26.0
+scipy==1.11.0
+
+# Visualization
+matplotlib==3.8.0
+
+# Constraint Solver (for state recovery)
+z3-solver==4.12.2.0
+
+# Optional: Jupyter for interactive analysis
+# jupyter==1.0.0
+# ipython==8.17.0

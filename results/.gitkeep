@@ -1,0 +1,11 @@
+# This directory stores generated results
+
+Files that will be created here:
+- collected_tokens.json
+- state_recovery_results.json
+- exploitation_results.json
+- statistical_analysis.json
+- byte_distribution.png
+- statistical_tests_comparison.png
+- security_comparison.png
+- attack_success_rate.png
