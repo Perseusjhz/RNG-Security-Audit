@@ -84,15 +84,28 @@ class LCGStateRecovery:
         state = BitVec('state', 32)  # 32-bit state
 
         # Add constraints for each observed transition
+        # current_state = state
+        # for i in range(len(outputs) - 1):
+        #     next_state = (self.A * current_state + self.C) % self.M
+        #     s.add(next_state == outputs[i + 1])
+        #     current_state = next_state
+        #
+        # # Also constrain the first output
+        # s.add(state == outputs[0])
+        # Add constraints for each observed byte
         current_state = state
+
+        # 约束1: 初始状态的低8位必须匹配第一个观测字节
+        s.add((current_state & 0xFF) == outputs[0])
+
         for i in range(len(outputs) - 1):
-            next_state = (self.A * current_state + self.C) % self.M
-            s.add(next_state == outputs[i + 1])
+            # 计算下一个状态 (Z3 BitVec 自动处理模 2^32 溢出，不需要 % M)
+            next_state = self.A * current_state + self.C
+
+            # 约束2: 下一个状态的低8位必须匹配下一个观测字节
+            s.add((next_state & 0xFF) == outputs[i + 1])
+
             current_state = next_state
-
-        # Also constrain the first output
-        s.add(state == outputs[0])
-
         # Solve
         print("[+] Solving constraints...")
         if s.check() == sat:
@@ -171,12 +184,16 @@ def extract_outputs_from_tokens(tokens_data):
         # In our case, each byte is one truncated LCG output
 
         # Extract all 4-byte chunks
-        for i in range(0, min(len(token_hex), 32), 8):  # 8 hex chars = 4 bytes
-            if i + 8 <= len(token_hex):
-                chunk = token_hex[i:i+8]
-                value = int(chunk, 16)
-                outputs.append(value)
-
+        # for i in range(0, min(len(token_hex), 32), 8):  # 8 hex chars = 4 bytes
+        #     if i + 8 <= len(token_hex):
+        #         chunk = token_hex[i:i+8]
+        #         value = int(chunk, 16)
+        #         outputs.append(value)
+        # Extract BYTES (每个字节是一个独立的 LCG 输出)
+        for i in range(0, len(token_hex), 2):  # 每次取 2 个 hex 字符 = 1 字节
+            chunk = token_hex[i:i + 2]
+            value = int(chunk, 16)
+            outputs.append(value)
     return outputs[:20]  # Return first 20 for analysis
 
 
@@ -255,6 +272,21 @@ def main():
         state_z3 = attacker.recover_with_z3(outputs[:5])
         if state_z3:
             print(f"[+] Z3 also recovered state: {state_z3}")
+            # --- 新增：保存 Z3 的结果到文件 ---
+            output = {
+                'recovered_state': state_z3,
+                'lcg_parameters': {
+                    'a': attacker.A,
+                    'c': attacker.C,
+                    'm': attacker.M
+                },
+                'predicted_tokens': attacker.predict_tokens(state_z3, count=5)
+            }
+
+            with open('../results/state_recovery_results.json', 'w') as f:
+                json.dump(output, f, indent=2)
+            print(f"[+] Results saved to state_recovery_results.json (from Z3)")
+            # --
     except Exception as e:
         print(f"[!] Z3 method failed: {e}")
         print("[!] (This is optional - Method 1 already succeeded)")

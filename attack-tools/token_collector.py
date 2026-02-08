@@ -181,7 +181,7 @@ def main():
     if not collector.check_server():
         print("\n[!] ERROR: Cannot connect to server at http://127.0.0.1:5000")
         print("[!] Please start the vulnerable backend first:")
-        print("    cd vulnerable-backend")
+        print("    cd vulnerable_backend")
         print("    python app.py")
         return
 

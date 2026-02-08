@@ -19,7 +19,7 @@ This document provides a step-by-step guide to executing the RNG prediction atta
 ## Step 1: Launch Vulnerable Backend
 
 ```bash
-cd vulnerable-backend
+cd vulnerable_backend
 python app.py
 ```
 

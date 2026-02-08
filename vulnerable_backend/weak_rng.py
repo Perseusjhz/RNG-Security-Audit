@@ -61,6 +61,7 @@ class WeakLCG:
         token_bytes = []
         for _ in range(length // 2):  # 2 hex chars per byte
             random_byte = self.next() & 0xFF
+            # random_byte = self.next()
             token_bytes.append(random_byte)
 
         return ''.join(f'{b:02x}' for b in token_bytes)

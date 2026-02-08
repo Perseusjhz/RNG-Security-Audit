@@ -104,7 +104,7 @@ pip install -r requirements.txt
 **解决方法**:
 ```bash
 # 确保先启动服务器
-cd vulnerable-backend
+cd vulnerable_backend
 python app.py
 
 # 等看到这个输出再运行collector:
@@ -162,7 +162,7 @@ sudo apt-get install python3-tk
 **解决方法**:
 ```bash
 # 重新来一遍，确保服务器不要重启
-cd vulnerable-backend
+cd vulnerable_backend
 python app.py  # 启动后不要关闭
 
 # 在新终端，一次性运行完整流程
@@ -436,7 +436,7 @@ pkill -f "python app.py"
 rm -rf results/*.json results/*.png
 
 # 3. 重新启动vulnerable backend
-cd vulnerable-backend
+cd vulnerable_backend
 python app.py &
 
 echo "Demo reset complete!"
