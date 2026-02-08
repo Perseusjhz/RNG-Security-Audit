@@ -5,7 +5,7 @@ Verifies that the vulnerable RNG is working correctly
 """
 
 import sys
-sys.path.insert(0, 'vulnerable-backend')
+sys.path.insert(0, 'vulnerable_backend')
 
 from weak_rng import WeakLCG
 

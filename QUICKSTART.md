@@ -97,7 +97,7 @@ chmod +x run_full_demo.sh
 
 **Terminal 1** - Start vulnerable backend:
 ```bash
-cd vulnerable-backend
+cd vulnerable_backend
 python app.py
 ```
 

@@ -62,7 +62,7 @@
 # 1. 打开两个终端窗口
 
 # 终端1：启动坏蛋网站
-cd vulnerable-backend
+cd vulnerable_backend
 python app.py
 
 # 终端2：等待后续攻击

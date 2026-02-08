@@ -31,7 +31,7 @@ RNG-Security-Audit/
 
 ### Phase 1: Run Vulnerable Backend
 ```bash
-cd vulnerable-backend
+cd vulnerable_backend
 pip install -r requirements.txt
 python app.py
 ```
